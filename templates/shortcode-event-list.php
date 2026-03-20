@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<article class="wem-card">
 				<div class="wem-card-img" style="height:200px;">
 					<?php if ( has_post_thumbnail() ) : ?>
-						<?php the_post_thumbnail( 'medium' ); ?>
+						<?php the_post_thumbnail( 'full' ); ?>
 					<?php else : ?>
 						<div style="width:100%; height:100%; background:#f8fafc; display:flex; align-items:center; justify-content:center; font-size:32px;">📅</div>
 					<?php endif; ?>

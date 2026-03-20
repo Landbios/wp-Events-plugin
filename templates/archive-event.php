@@ -30,20 +30,51 @@ $archive_url    = get_post_type_archive_link( 'event' );
 
 	<div class="wem-container" style="max-width:1200px; margin:0 auto; padding:0 20px;">
 		
-		<!-- Filter Tabs -->
-		<nav class="wem-filter-bar">
-			<a href="<?php echo esc_url( $archive_url ); ?>" class="wem-filter-btn <?php echo ! $selected_type ? 'is-active' : ''; ?>">
-				<?php _e( 'All Events', WEM_TEXT_DOMAIN ); ?>
-			</a>
-			<?php if ( ! empty( $event_types ) && ! is_wp_error( $event_types ) ) : ?>
-				<?php foreach ( $event_types as $type ) : ?>
-					<a href="<?php echo esc_url( add_query_arg( 'event_type', $type->slug, $archive_url ) ); ?>" 
-					   class="wem-filter-btn <?php echo $selected_type === $type->slug ? 'is-active' : ''; ?>">
-						<?php echo esc_html( $type->name ); ?>
-					</a>
-				<?php endforeach; ?>
-			<?php endif; ?>
-		</nav>
+		<!-- Filter & Search Bar -->
+		<div class="wem-filter-bar" style="flex-direction:column; align-items:stretch; padding:20px; gap:20px;">
+			<!-- Category Tabs -->
+			<div style="display:flex; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--wem-border); padding-bottom:15px;">
+				<a href="<?php echo esc_url( remove_query_arg( array( 'event_type', 'paged' ), $archive_url ) ); ?>" 
+				   class="wem-filter-btn <?php echo ! $selected_type ? 'is-active' : ''; ?>">
+					<?php _e( 'All Events', WEM_TEXT_DOMAIN ); ?>
+				</a>
+				<?php if ( ! empty( $event_types ) && ! is_wp_error( $event_types ) ) : ?>
+					<?php foreach ( $event_types as $type ) : ?>
+						<a href="<?php echo esc_url( add_query_arg( array( 'event_type' => $type->slug, 'paged' => 1 ), $archive_url ) ); ?>" 
+						   class="wem-filter-btn <?php echo $selected_type === $type->slug ? 'is-active' : ''; ?>">
+							<?php echo esc_html( $type->name ); ?>
+						</a>
+					<?php endforeach; ?>
+				<?php endif; ?>
+			</div>
+
+			<!-- Secondary Filters -->
+			<form method="get" action="<?php echo esc_url( $archive_url ); ?>" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; align-items:end;">
+				<?php if ( $selected_type ) : ?>
+					<input type="hidden" name="event_type" value="<?php echo esc_attr( $selected_type ); ?>">
+				<?php endif; ?>
+				
+				<div class="wem-form-group">
+					<label style="display:block; font-size:12px; font-weight:700; color:var(--wem-muted); margin-bottom:5px;"><?php _e( 'Search Events', WEM_TEXT_DOMAIN ); ?></label>
+					<input type="text" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php _e( 'Key-words...', WEM_TEXT_DOMAIN ); ?>" style="width:100%; padding:10px; border:1.5px solid var(--wem-border); border-radius:8px;">
+				</div>
+
+				<div class="wem-form-group">
+					<label style="display:block; font-size:12px; font-weight:700; color:var(--wem-muted); margin-bottom:5px;"><?php _e( 'From Date', WEM_TEXT_DOMAIN ); ?></label>
+					<input type="date" name="date_from" value="<?php echo esc_attr( $_GET['date_from'] ?? '' ); ?>" style="width:100%; padding:10px; border:1.5px solid var(--wem-border); border-radius:8px;">
+				</div>
+
+				<div class="wem-form-group">
+					<label style="display:block; font-size:12px; font-weight:700; color:var(--wem-muted); margin-bottom:5px;"><?php _e( 'To Date', WEM_TEXT_DOMAIN ); ?></label>
+					<input type="date" name="date_to" value="<?php echo esc_attr( $_GET['date_to'] ?? '' ); ?>" style="width:100%; padding:10px; border:1.5px solid var(--wem-border); border-radius:8px;">
+				</div>
+
+				<div style="display:flex; gap:10px;">
+					<button type="submit" class="wem-primary-btn" style="flex:1; padding:12px; border:none; cursor:pointer;"><?php _e( 'Filter', WEM_TEXT_DOMAIN ); ?></button>
+					<a href="<?php echo esc_url( $archive_url ); ?>" class="wem-filter-btn" style="padding:12px; border:1px solid var(--wem-border);"><?php _e( 'Clear', WEM_TEXT_DOMAIN ); ?></a>
+				</div>
+			</form>
+		</div>
 
 		<?php if ( have_posts() ) : ?>
 			<div class="wem-grid <?php echo 'list' === $layout ? 'wem-list-h' : ''; ?>">
@@ -60,7 +91,7 @@ $archive_url    = get_post_type_archive_link( 'event' );
 					<article class="wem-card">
 						<div class="wem-card-img">
 							<?php if ( has_post_thumbnail() ) : ?>
-								<?php the_post_thumbnail( 'medium_large' ); ?>
+								<?php the_post_thumbnail( 'full' ); ?>
 							<?php else : ?>
 								<div style="width:100%; height:100%; background:#f1f5f9; display:flex; align-items:center; justify-content:center; font-size:40px;">📅</div>
 							<?php endif; ?>

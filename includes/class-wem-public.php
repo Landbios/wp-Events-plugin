@@ -18,6 +18,7 @@ class WEM_Public {
 		$loader->add_action( 'wp_enqueue_scripts', $this, 'enqueue_styles' );
 		$loader->add_action( 'wp_enqueue_scripts', $this, 'enqueue_scripts' );
 		$loader->add_action( 'wp_head',            $this, 'inject_custom_css', 100 );
+		$loader->add_action( 'pre_get_posts',      $this, 'modify_archive_query' );
 	}
 
 	public function enqueue_styles(): void {
@@ -48,6 +49,53 @@ class WEM_Public {
 				'full'    => __( 'Sorry, this event is at full capacity.', WEM_TEXT_DOMAIN ),
 			),
 		) );
+	}
+
+	/**
+	 * Modify the main archive query based on GET parameters for image quality and filters.
+	 */
+	public function modify_archive_query( $query ): void {
+		if ( is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+
+		if ( ! is_post_type_archive( 'event' ) && ! is_tax( 'event_type' ) ) {
+			return;
+		}
+
+		$meta_query = array();
+
+		// Date From filter
+		if ( ! empty( $_GET['date_from'] ) ) {
+			$meta_query[] = array(
+				'key'     => '_wem_event_date',
+				'value'   => sanitize_text_field( $_GET['date_from'] ) . ' 00:00:00',
+				'compare' => '>=',
+				'type'    => 'DATETIME',
+			);
+		}
+
+		// Date To filter
+		if ( ! empty( $_GET['date_to'] ) ) {
+			$meta_query[] = array(
+				'key'     => '_wem_event_date',
+				'value'   => sanitize_text_field( $_GET['date_to'] ) . ' 23:59:59',
+				'compare' => '<=',
+				'type'    => 'DATETIME',
+			);
+		}
+
+		if ( ! empty( $meta_query ) ) {
+			if ( count( $meta_query ) > 1 ) {
+				$meta_query['relation'] = 'AND';
+			}
+			$query->set( 'meta_query', $meta_query );
+		}
+
+		// Ensure keyword search works on the archive
+		if ( ! empty( $_GET['s'] ) ) {
+			$query->set( 's', sanitize_text_field( $_GET['s'] ) );
+		}
 	}
 
 	/**

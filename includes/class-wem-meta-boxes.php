@@ -23,7 +23,7 @@ class WEM_Meta_Boxes {
 			__( 'Event Details', WEM_TEXT_DOMAIN ),
 			array( $this, 'render_meta_box' ),
 			'event',
-			'normal',
+			'side',
 			'high'
 		);
 	}
@@ -44,47 +44,44 @@ class WEM_Meta_Boxes {
 
 		?>
 		<div class="wem-meta-box">
-			<div class="wem-meta-row">
-				<div class="wem-meta-col">
-					<label for="wem_event_date"><?php esc_html_e( 'Start Date & Time', WEM_TEXT_DOMAIN ); ?> <span class="required">*</span></label>
-					<input type="datetime-local" id="wem_event_date" name="wem_event_date"
-						value="<?php echo esc_attr( $fmt_date ); ?>" class="widefat" required />
-				</div>
-				<div class="wem-meta-col">
-					<label for="wem_event_end_date"><?php esc_html_e( 'End Date & Time', WEM_TEXT_DOMAIN ); ?></label>
-					<input type="datetime-local" id="wem_event_end_date" name="wem_event_end_date"
-						value="<?php echo esc_attr( $fmt_end ); ?>" class="widefat" />
-				</div>
-			</div>
+			<p>
+				<label for="wem_event_date" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'Start Date & Time', WEM_TEXT_DOMAIN ); ?> <span class="required">*</span></label>
+				<input type="datetime-local" id="wem_event_date" name="wem_event_date"
+					value="<?php echo esc_attr( $fmt_date ); ?>" style="width:100%;" required />
+			</p>
 
-			<div class="wem-meta-row">
-				<div class="wem-meta-col">
-					<label for="wem_location"><?php esc_html_e( 'Location / Venue', WEM_TEXT_DOMAIN ); ?></label>
-					<input type="text" id="wem_location" name="wem_location"
-						value="<?php echo esc_attr( $location ); ?>" class="widefat"
-						placeholder="<?php esc_attr_e( 'e.g. Convention Center, 123 Main St', WEM_TEXT_DOMAIN ); ?>" />
-				</div>
-				<div class="wem-meta-col">
-					<label for="wem_max_attendees"><?php esc_html_e( 'Max Attendees', WEM_TEXT_DOMAIN ); ?></label>
-					<input type="number" id="wem_max_attendees" name="wem_max_attendees"
-						value="<?php echo esc_attr( $max ?: '0' ); ?>" min="0" class="widefat" />
-					<p class="description"><?php esc_html_e( 'Set to 0 for unlimited.', WEM_TEXT_DOMAIN ); ?></p>
-				</div>
-			</div>
+			<p>
+				<label for="wem_event_end_date" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'End Date & Time', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="datetime-local" id="wem_event_end_date" name="wem_event_end_date"
+					value="<?php echo esc_attr( $fmt_end ); ?>" style="width:100%;" />
+			</p>
 
-			<div class="wem-meta-row">
-				<div class="wem-meta-col">
-					<label for="wem_organizer"><?php esc_html_e( 'Organizer', WEM_TEXT_DOMAIN ); ?></label>
-					<input type="text" id="wem_organizer" name="wem_organizer"
-						value="<?php echo esc_attr( $organizer ); ?>" class="widefat" />
-				</div>
-				<div class="wem-meta-col">
-					<label for="wem_website"><?php esc_html_e( 'Event Website', WEM_TEXT_DOMAIN ); ?></label>
-					<input type="url" id="wem_website" name="wem_website"
-						value="<?php echo esc_attr( $website ); ?>" class="widefat"
-						placeholder="https://" />
-				</div>
-			</div>
+			<p>
+				<label for="wem_location" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'Location / Venue', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="text" id="wem_location" name="wem_location"
+					value="<?php echo esc_attr( $location ); ?>" style="width:100%;"
+					placeholder="<?php esc_attr_e( 'e.g. Convention Center', WEM_TEXT_DOMAIN ); ?>" />
+			</p>
+
+			<p>
+				<label for="wem_max_attendees" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'Max Attendees', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="number" id="wem_max_attendees" name="wem_max_attendees"
+					value="<?php echo esc_attr( $max ?: '0' ); ?>" min="0" style="width:100%;" />
+				<span class="description"><?php esc_html_e( '0 = unlimited.', WEM_TEXT_DOMAIN ); ?></span>
+			</p>
+
+			<p>
+				<label for="wem_organizer" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'Organizer', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="text" id="wem_organizer" name="wem_organizer"
+					value="<?php echo esc_attr( $organizer ); ?>" style="width:100%;" />
+			</p>
+
+			<p>
+				<label for="wem_website" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'Event Website', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="url" id="wem_website" name="wem_website"
+					value="<?php echo esc_attr( $website ); ?>" style="width:100%;"
+					placeholder="https://" />
+			</p>
 		</div>
 		<?php
 	}
