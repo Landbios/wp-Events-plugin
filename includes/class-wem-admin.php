@@ -32,6 +32,38 @@ class WEM_Admin {
 			WEM_VERSION,
 			true
 		);
+
+		// Gutenberg Block
+		wp_enqueue_script(
+			'wem-block-js',
+			WEM_PLUGIN_URL . 'admin/js/block-event-list.js',
+			array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-components', 'wp-i18n' ),
+			WEM_VERSION,
+			true
+		);
+	}
+
+	public function register_blocks(): void {
+		if ( ! function_exists( 'register_block_type' ) ) {
+			return;
+		}
+
+		register_block_type( 'wem/event-list', array(
+			'render_callback' => array( $this, 'render_block' ),
+			'attributes'      => array(
+				'layout'     => array( 'type' => 'string', 'default' => 'list' ),
+				'limit'      => array( 'type' => 'number', 'default' => 5 ),
+				'event_type' => array( 'type' => 'string', 'default' => '' ),
+			),
+		) );
+	}
+
+	/**
+	 * Render the block by reusing the shortcode logic.
+	 */
+	public function render_block( $attributes ): string {
+		$shortcode = new WEM_Shortcodes();
+		return $shortcode->render_event_list( $attributes );
 	}
 
 	/**
@@ -64,6 +96,7 @@ class WEM_Admin {
 
 	public function register( WEM_Loader $loader ): void {
 		$loader->add_action( 'admin_enqueue_scripts', $this, 'enqueue_assets' );
+		$loader->add_action( 'init',                  $this, 'register_blocks' );
 		$loader->add_filter( 'single_template',       $this, 'single_template' );
 		$loader->add_filter( 'archive_template',      $this, 'archive_template' );
 	}
