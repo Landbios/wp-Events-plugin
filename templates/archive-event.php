@@ -78,6 +78,7 @@ $archive_url    = get_post_type_archive_link( 'event' );
 					$date_raw  = get_post_meta( $event_id, '_wem_event_date', true );
 					$end_raw   = get_post_meta( $event_id, '_wem_event_end_date', true );
 					$location  = get_post_meta( $event_id, '_wem_location', true );
+					$organizer = get_post_meta( $event_id, '_wem_organizer', true );
 					$confirmed = WEM_RSVP::count_confirmed( $event_id );
 					
 					$date_obj  = $date_raw ? date_create( $date_raw ) : null;

@@ -30,7 +30,7 @@ class WEM_Admin {
 		wp_enqueue_script(
 			'wem-admin-js',
 			WEM_PLUGIN_URL . 'admin/js/wem-admin.js',
-			array(),
+			array( 'jquery' ),
 			WEM_VERSION,
 			true
 		);
