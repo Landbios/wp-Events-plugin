@@ -11,8 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-wp_enqueue_style( 'wem-public-css', WEM_PLUGIN_URL . 'public/css/wem-public.css', array(), WEM_VERSION );
-
 while ( have_posts() ) :
 	the_post();
 
@@ -25,180 +23,109 @@ while ( have_posts() ) :
 	$website    = get_post_meta( $event_id, '_wem_website',        true );
 	$confirmed  = WEM_RSVP::count_confirmed( $event_id );
 	$is_full    = $max > 0 && $confirmed >= $max;
-	$remaining  = $max > 0 ? $max - $confirmed : null;
-	$date_fmt   = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+	$type       = get_the_terms( $event_id, 'event_type' );
+	$type_name  = $type && ! is_wp_error( $type ) ? $type[0]->name : __( 'Event', WEM_TEXT_DOMAIN );
 	?>
-	<article id="post-<?php the_ID(); ?>" <?php post_class( 'wem-single-event' ); ?>>
 
-		<!-- Hero -->
-		<?php if ( has_post_thumbnail() ) : ?>
-		<div class="wem-event-hero">
-			<?php the_post_thumbnail( 'large' ); ?>
-			<div class="wem-event-hero-overlay"></div>
-			<div class="wem-event-hero-content">
-				<?php
-				$types = get_the_terms( $event_id, 'event_type' );
-				if ( $types && ! is_wp_error( $types ) ) :
-					echo '<span class="wem-upcoming-badge">' . esc_html( $types[0]->name ) . '</span>';
-				else :
-					echo '<span class="wem-upcoming-badge">' . esc_html__( 'Upcoming Event', WEM_TEXT_DOMAIN ) . '</span>';
-				endif;
-				?>
-				<h1 class="wem-hero-title"><?php the_title(); ?></h1>
-				<?php if ( $location ) : ?>
-				<div class="wem-hero-location">
-					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-					<?php echo esc_html( $location ); ?>
-				</div>
-				<?php endif; ?>
-			</div>
-		</div>
-		<?php else : ?>
-		<h1 class="entry-title" style="font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:800;margin-bottom:20px;"><?php the_title(); ?></h1>
-		<?php endif; ?>
-
-		<!-- Meta bar -->
-		<div class="wem-event-meta-bar">
-			<?php if ( $date ) : ?>
-			<div class="wem-event-meta-item">
-				<strong><?php esc_html_e( 'Starts', WEM_TEXT_DOMAIN ); ?></strong>
-				<span><?php echo esc_html( date_i18n( $date_fmt, strtotime( $date ) ) ); ?></span>
-			</div>
-			<?php endif; ?>
-
-			<?php if ( $end_date ) : ?>
-			<div class="wem-event-meta-item">
-				<strong><?php esc_html_e( 'Ends', WEM_TEXT_DOMAIN ); ?></strong>
-				<span><?php echo esc_html( date_i18n( $date_fmt, strtotime( $end_date ) ) ); ?></span>
-			</div>
-			<?php endif; ?>
-
-			<?php if ( $location ) : ?>
-			<div class="wem-event-meta-item">
-				<strong><?php esc_html_e( 'Location', WEM_TEXT_DOMAIN ); ?></strong>
-				<a href="https://www.google.com/maps/search/<?php echo rawurlencode( $location ); ?>"
-				   target="_blank" rel="noopener noreferrer"><?php echo esc_html( $location ); ?></a>
-			</div>
-			<?php endif; ?>
-
-			<?php if ( $organizer ) : ?>
-			<div class="wem-event-meta-item">
-				<strong><?php esc_html_e( 'Organizer', WEM_TEXT_DOMAIN ); ?></strong>
-				<?php if ( $website ) : ?>
-				<a href="<?php echo esc_url( $website ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $organizer ); ?></a>
+	<div class="wem-wrap">
+		<!-- Large Hero -->
+		<div class="wem-container" style="max-width:1100px; margin:0 auto; padding:40px 20px;">
+			
+			<div class="wem-event-hero" style="position:relative; border-radius:var(--wem-radius); overflow:hidden; box-shadow:var(--wem-shadow); margin-bottom:40px;">
+				<?php if ( has_post_thumbnail() ) : ?>
+					<?php the_post_thumbnail( 'full', array( 'style' => 'width:100%; height:500px; object-fit:cover;' ) ); ?>
 				<?php else : ?>
-				<span><?php echo esc_html( $organizer ); ?></span>
+					<div style="width:100%; height:400px; background:var(--wem-dark);"></div>
 				<?php endif; ?>
-			</div>
-			<?php endif; ?>
-
-			<div class="wem-event-meta-item">
-				<strong><?php esc_html_e( 'Attending', WEM_TEXT_DOMAIN ); ?></strong>
-				<span>
-					<?php
-					if ( $max > 0 ) {
-						echo esc_html( sprintf( __( '%1$d / %2$d spots', WEM_TEXT_DOMAIN ), $confirmed, $max ) );
-					} else {
-						echo esc_html( $confirmed );
-					}
-					?>
-				</span>
-			</div>
-
-			<?php if ( $types && ! is_wp_error( $types ) ) : ?>
-			<div class="wem-event-meta-item">
-				<strong><?php esc_html_e( 'Event Type', WEM_TEXT_DOMAIN ); ?></strong>
-				<span>
-					<?php
-					$links = array_map( function( $t ) {
-						return '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>';
-					}, $types );
-					echo implode( ', ', $links );
-					?>
-				</span>
-			</div>
-			<?php endif; ?>
-		</div>
-
-		<!-- Content -->
-		<div class="wem-event-content">
-			<?php the_content(); ?>
-		</div>
-
-		<!-- RSVP -->
-		<div class="wem-rsvp-section">
-			<div class="wem-rsvp-header">
-				<h3><?php esc_html_e( 'Reserve Your Spot', WEM_TEXT_DOMAIN ); ?></h3>
-
-				<?php if ( $is_full ) : ?>
-				<span class="wem-capacity-badge is-full"><?php esc_html_e( 'Sold Out', WEM_TEXT_DOMAIN ); ?></span>
-				<?php elseif ( $remaining !== null && $remaining <= 5 ) : ?>
-				<span class="wem-capacity-badge is-low">
-					<?php printf( esc_html__( '%d spots left!', WEM_TEXT_DOMAIN ), $remaining ); ?>
-				</span>
-				<?php elseif ( $remaining !== null ) : ?>
-				<span class="wem-capacity-badge">
-					<?php printf( esc_html__( '%d spots available', WEM_TEXT_DOMAIN ), $remaining ); ?>
-				</span>
-				<?php endif; ?>
-			</div>
-
-			<?php if ( $is_full ) : ?>
-			<div class="wem-rsvp-full-notice">
-				<?php esc_html_e( 'This event is at full capacity. No more RSVPs are being accepted.', WEM_TEXT_DOMAIN ); ?>
-			</div>
-			<?php else : ?>
-
-			<form id="wem-rsvp-form" novalidate>
-				<div class="wem-form-row">
-					<div class="wem-form-group">
-						<label for="wem-name"><?php esc_html_e( 'Your Name', WEM_TEXT_DOMAIN ); ?> <span aria-hidden="true" style="color:#ef4444">*</span></label>
-						<input type="text" id="wem-name" name="name" required
-							placeholder="<?php esc_attr_e( 'Full name', WEM_TEXT_DOMAIN ); ?>" />
+				
+				<div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(15,23,42,0.9), transparent);"></div>
+				
+				<div style="position:absolute; bottom:40px; left:40px; right:40px; color:#fff;">
+					<span class="wem-card-badge" style="position:static; background:var(--wem-primary); color:#fff; border:none; margin-bottom:15px; display:inline-block;">
+						<?php echo esc_html( $type_name ); ?>
+					</span>
+					<h1 style="font-size:clamp(2rem, 5vw, 3.5rem) !important; font-weight:800 !important; color:#fff !important; margin:0 0 15px !important; line-height:1.1 !important;">
+						<?php the_title(); ?>
+					</h1>
+					<div style="display:flex; gap:20px; flex-wrap:wrap; font-size:15px; opacity:0.9;">
+						<?php if ( $date ) : ?>
+							<span style="display:flex; align-items:center; gap:8px;">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+								<?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $date ) ) ); ?>
+							</span>
+						<?php endif; ?>
+						<?php if ( $location ) : ?>
+							<span style="display:flex; align-items:center; gap:8px;">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+								<?php echo esc_html( $location ); ?>
+							</span>
+						<?php endif; ?>
 					</div>
-					<div class="wem-form-group">
-						<label for="wem-email"><?php esc_html_e( 'Email Address', WEM_TEXT_DOMAIN ); ?> <span aria-hidden="true" style="color:#ef4444">*</span></label>
-						<input type="email" id="wem-email" name="email" required
-							placeholder="you@example.com" />
+				</div>
+			</div>
+
+			<div style="display:grid; grid-template-columns: 1fr 350px; gap:40px;">
+				
+				<!-- Description -->
+				<div class="wem-event-content">
+					<div style="background:#fff; border:1px solid var(--wem-border); padding:40px; border-radius:var(--wem-radius); box-shadow:var(--wem-shadow);">
+						<h2 style="font-size:24px; font-weight:800; margin:0 0 20px; color:var(--wem-dark);"><?php _e( 'About this Event', WEM_TEXT_DOMAIN ); ?></h2>
+						<div style="font-size:16px; line-height:1.8; color:#475569;">
+							<?php the_content(); ?>
+						</div>
 					</div>
 				</div>
 
-				<div class="wem-checkbox-group">
-					<input type="checkbox" id="wem-receive-email" name="receive_email" value="1" checked />
-					<label for="wem-receive-email">
-						<?php esc_html_e( 'Keep me in the loop — notify me about updates to this event.', WEM_TEXT_DOMAIN ); ?>
-					</label>
+				<!-- Sidebar / RSVP -->
+				<div class="wem-sidebar">
+					<div class="wem-rsvp-card">
+						<h3 style="font-size:20px; font-weight:800; margin:0 0 20px; color:var(--wem-dark);"><?php _e( 'Join Event', WEM_TEXT_DOMAIN ); ?></h3>
+						
+						<?php if ( $is_full ) : ?>
+							<div style="background:#fef2f2; color:#ef4444; padding:15px; border-radius:var(--wem-radius-sm); font-weight:600; text-align:center;">
+								<?php _e( 'Event is Full', WEM_TEXT_DOMAIN ); ?>
+							</div>
+						<?php else : ?>
+							<div style="font-size:14px; color:var(--wem-muted); margin-bottom:20px;">
+								<?php if ( $max > 0 ) : ?>
+									<?php printf( __( '%d of %d spots taken', WEM_TEXT_DOMAIN ), $confirmed, $max ); ?>
+								<?php else : ?>
+									<?php printf( __( '%d registered so far', WEM_TEXT_DOMAIN ), $confirmed ); ?>
+								<?php endif; ?>
+							</div>
+
+							<form id="wem-rsvp-form">
+								<input type="text" name="name" class="wem-form-control" placeholder="<?php _e( 'Your Full Name', WEM_TEXT_DOMAIN ); ?>" required>
+								<input type="email" name="email" class="wem-form-control" placeholder="<?php _e( 'Email Address', WEM_TEXT_DOMAIN ); ?>" required>
+								
+								<div style="margin-bottom:20px;">
+									<label style="display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--wem-muted); cursor:pointer;">
+										<input type="checkbox" name="tos" value="1" required style="margin-top:3px;">
+										<span><?php printf( __( 'I accept the <a href="%s" target="_blank">Terms & Conditions</a>', WEM_TEXT_DOMAIN ), '#' ); ?></span>
+									</label>
+								</div>
+
+								<div class="wem-form-notice"></div>
+								<button type="submit" class="wem-submit-btn"><?php _e( 'Confirm Reservation', WEM_TEXT_DOMAIN ); ?></button>
+							</form>
+						<?php endif; ?>
+
+						<?php if ( $organizer ) : ?>
+							<div style="margin-top:30px; padding-top:20px; border-top:1px solid var(--wem-border);">
+								<div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--wem-muted); margin-bottom:10px;"><?php _e( 'Organized by', WEM_TEXT_DOMAIN ); ?></div>
+								<div style="font-size:16px; font-weight:700; color:var(--wem-dark);"><?php echo esc_html( $organizer ); ?></div>
+								<?php if ( $website ) : ?>
+									<a href="<?php echo esc_url( $website ); ?>" target="_blank" style="font-size:13px; color:var(--wem-primary); text-decoration:none;"><?php _e( 'Visit Website', WEM_TEXT_DOMAIN ); ?></a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
+					</div>
 				</div>
 
-				<div class="wem-checkbox-group">
-					<input type="checkbox" id="wem-tos" name="tos" value="1" required />
-					<label for="wem-tos">
-						<?php
-						printf(
-							wp_kses(
-								/* translators: %s: terms URL */
-								__( 'I have read and accept the <a href="%s" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.', WEM_TEXT_DOMAIN ),
-								array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) )
-							),
-							esc_url( get_privacy_policy_url() ?: home_url( '/terms' ) )
-						);
-						?>
-						<span aria-hidden="true" style="color:#ef4444">*</span>
-					</label>
-				</div>
-
-				<div class="wem-form-actions">
-					<div class="wem-form-notice" role="alert" aria-live="polite"></div>
-					<button type="submit" class="wem-submit-btn">
-						<?php esc_html_e( 'Confirm RSVP', WEM_TEXT_DOMAIN ); ?>
-					</button>
-				</div>
-			</form>
-
-			<?php endif; ?>
+			</div>
 		</div>
+	</div>
 
-	</article>
 	<?php
 endwhile;
 

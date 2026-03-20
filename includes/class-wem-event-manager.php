@@ -32,11 +32,13 @@ class WEM_Event_Manager {
 
 	private function define_admin_hooks(): void {
 		( new WEM_Admin() )->register( $this->loader );
+		( new WEM_Settings() )->register( $this->loader );
 		( new WEM_Meta_Boxes() )->register( $this->loader );
 		( new WEM_Admin_Columns() )->register( $this->loader );
 	}
 
 	private function define_public_hooks(): void {
+		( new WEM_Public() )->register( $this->loader );
 		( new WEM_Shortcodes() )->register( $this->loader );
 		( new WEM_RSVP() )->register( $this->loader );
 		( new WEM_Notifications() )->register( $this->loader );

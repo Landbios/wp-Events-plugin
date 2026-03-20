@@ -11,6 +11,7 @@ class WEM_Activator {
 
 	public static function activate(): void {
 		self::create_rsvp_table();
+		self::init_defaults();
 
 		// The CPT and taxonomy are normally registered on 'init', which has
 		// already passed by the time activation runs. We call register_post_type()
@@ -54,5 +55,10 @@ class WEM_Activator {
 		dbDelta( $sql );
 
 		update_option( 'wem_db_version', WEM_VERSION );
+	}
+	private static function init_defaults(): void {
+		add_option( 'wem_primary_color',  '#1a56db' );
+		add_option( 'wem_accent_color',   '#22c55e' );
+		add_option( 'wem_archive_layout', 'list' );
 	}
 }

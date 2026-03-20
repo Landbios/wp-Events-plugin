@@ -36,6 +36,8 @@ require_once WEM_PLUGIN_DIR . 'includes/class-wem-shortcodes.php';
 require_once WEM_PLUGIN_DIR . 'includes/class-wem-rsvp.php';
 require_once WEM_PLUGIN_DIR . 'includes/class-wem-notifications.php';
 require_once WEM_PLUGIN_DIR . 'includes/class-wem-admin.php';
+require_once WEM_PLUGIN_DIR . 'includes/class-wem-public.php';
+require_once WEM_PLUGIN_DIR . 'includes/class-wem-settings.php';
 require_once WEM_PLUGIN_DIR . 'includes/class-wem-rest-api.php';
 
 register_activation_hook( WEM_PLUGIN_FILE,   array( 'WEM_Activator', 'activate' ) );
