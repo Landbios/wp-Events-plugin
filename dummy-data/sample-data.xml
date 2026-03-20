@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- generator="WordPress/6.4.2" created="2025-01-01 00:00" -->
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/"
+>
+<channel>
+	<title>WP Event Manager Sample Data</title>
+	<link>http://localhost</link>
+	<description>Sample events for testing</description>
+	<pubDate>Wed, 01 Jan 2025 00:00:00 +0000</pubDate>
+	<language>en-US</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>http://localhost</wp:base_site_url>
+	<wp:base_blog_url>http://localhost</wp:base_blog_url>
+
+	<!-- Taxonomy terms -->
+	<wp:term>
+		<wp:term_id>1</wp:term_id>
+		<wp:term_taxonomy>event_type</wp:term_taxonomy>
+		<wp:term_slug>conference</wp:term_slug>
+		<wp:term_name><![CDATA[Conference]]></wp:term_name>
+	</wp:term>
+	<wp:term>
+		<wp:term_id>2</wp:term_id>
+		<wp:term_taxonomy>event_type</wp:term_taxonomy>
+		<wp:term_slug>workshop</wp:term_slug>
+		<wp:term_name><![CDATA[Workshop]]></wp:term_name>
+	</wp:term>
+	<wp:term>
+		<wp:term_id>3</wp:term_id>
+		<wp:term_taxonomy>event_type</wp:term_taxonomy>
+		<wp:term_slug>meetup</wp:term_slug>
+		<wp:term_name><![CDATA[Meetup]]></wp:term_name>
+	</wp:term>
+
+	<!-- Events -->
+
+	<item>
+		<title>WordCamp 2025</title>
+		<link>http://localhost/events/wordcamp-2025</link>
+		<pubDate>Thu, 01 May 2025 08:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<content:encoded><![CDATA[<p>The annual WordCamp gathering for WordPress enthusiasts, developers, and designers. Three days of talks, workshops, and networking.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Annual WordPress community conference with talks and workshops.]]></excerpt:encoded>
+		<wp:post_date>2025-01-01 00:00:00</wp:post_date>
+		<wp:post_date_gmt>2025-01-01 00:00:00</wp:post_date_gmt>
+		<wp:post_modified>2025-01-01 00:00:00</wp:post_modified>
+		<wp:post_modified_gmt>2025-01-01 00:00:00</wp:post_modified_gmt>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>event</wp:post_type>
+		<wp:post_name>wordcamp-2025</wp:post_name>
+		<category domain="event_type" nicename="conference"><![CDATA[Conference]]></category>
+		<wp:postmeta><wp:meta_key>_wem_event_date</wp:meta_key><wp:meta_value><![CDATA[2025-05-01 09:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_event_end_date</wp:meta_key><wp:meta_value><![CDATA[2025-05-03 18:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_location</wp:meta_key><wp:meta_value><![CDATA[Convention Center, San Francisco, CA]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_max_attendees</wp:meta_key><wp:meta_value><![CDATA[500]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_organizer</wp:meta_key><wp:meta_value><![CDATA[WordPress Foundation]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_website</wp:meta_key><wp:meta_value><![CDATA[https://wordcamp.org]]></wp:meta_value></wp:postmeta>
+	</item>
+
+	<item>
+		<title>Advanced PHP Workshop</title>
+		<link>http://localhost/events/advanced-php-workshop</link>
+		<pubDate>Thu, 15 May 2025 08:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<content:encoded><![CDATA[<p>A hands-on workshop covering PHP 8 features, OOP patterns, and performance optimization. Attendees should bring a laptop with PHP 8+ installed.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Hands-on PHP 8 workshop covering OOP patterns and performance.]]></excerpt:encoded>
+		<wp:post_date>2025-01-01 00:00:00</wp:post_date>
+		<wp:post_date_gmt>2025-01-01 00:00:00</wp:post_date_gmt>
+		<wp:post_modified>2025-01-01 00:00:00</wp:post_modified>
+		<wp:post_modified_gmt>2025-01-01 00:00:00</wp:post_modified_gmt>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>event</wp:post_type>
+		<wp:post_name>advanced-php-workshop</wp:post_name>
+		<category domain="event_type" nicename="workshop"><![CDATA[Workshop]]></category>
+		<wp:postmeta><wp:meta_key>_wem_event_date</wp:meta_key><wp:meta_value><![CDATA[2025-05-15 10:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_event_end_date</wp:meta_key><wp:meta_value><![CDATA[2025-05-15 17:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_location</wp:meta_key><wp:meta_value><![CDATA[TechHub, 200 Market St, Chicago, IL]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_max_attendees</wp:meta_key><wp:meta_value><![CDATA[30]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_organizer</wp:meta_key><wp:meta_value><![CDATA[PHP Chicago Group]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_website</wp:meta_key><wp:meta_value><![CDATA[https://phpchicago.org]]></wp:meta_value></wp:postmeta>
+	</item>
+
+	<item>
+		<title>JavaScript Developers Meetup — June</title>
+		<link>http://localhost/events/js-meetup-june</link>
+		<pubDate>Thu, 05 Jun 2025 08:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<content:encoded><![CDATA[<p>Monthly meetup for JavaScript developers. Lightning talks, demos, and open discussion. All skill levels welcome.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Monthly JS developer meetup with lightning talks and demos.]]></excerpt:encoded>
+		<wp:post_date>2025-01-01 00:00:00</wp:post_date>
+		<wp:post_date_gmt>2025-01-01 00:00:00</wp:post_date_gmt>
+		<wp:post_modified>2025-01-01 00:00:00</wp:post_modified>
+		<wp:post_modified_gmt>2025-01-01 00:00:00</wp:post_modified_gmt>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>event</wp:post_type>
+		<wp:post_name>js-meetup-june</wp:post_name>
+		<category domain="event_type" nicename="meetup"><![CDATA[Meetup]]></category>
+		<wp:postmeta><wp:meta_key>_wem_event_date</wp:meta_key><wp:meta_value><![CDATA[2025-06-05 18:30:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_event_end_date</wp:meta_key><wp:meta_value><![CDATA[2025-06-05 21:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_location</wp:meta_key><wp:meta_value><![CDATA[CoWork Space, 88 Dev Lane, Austin, TX]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_max_attendees</wp:meta_key><wp:meta_value><![CDATA[80]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_organizer</wp:meta_key><wp:meta_value><![CDATA[Austin JS Community]]></wp:meta_value></wp:postmeta>
+	</item>
+
+	<item>
+		<title>UX Design Conference 2025</title>
+		<link>http://localhost/events/ux-design-conf-2025</link>
+		<pubDate>Mon, 23 Jun 2025 08:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<content:encoded><![CDATA[<p>Two-day conference focused on user experience, accessibility, and modern design systems. Speakers from leading product companies.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Two-day UX conference covering accessibility and design systems.]]></excerpt:encoded>
+		<wp:post_date>2025-01-01 00:00:00</wp:post_date>
+		<wp:post_date_gmt>2025-01-01 00:00:00</wp:post_date_gmt>
+		<wp:post_modified>2025-01-01 00:00:00</wp:post_modified>
+		<wp:post_modified_gmt>2025-01-01 00:00:00</wp:post_modified_gmt>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>event</wp:post_type>
+		<wp:post_name>ux-design-conf-2025</wp:post_name>
+		<category domain="event_type" nicename="conference"><![CDATA[Conference]]></category>
+		<wp:postmeta><wp:meta_key>_wem_event_date</wp:meta_key><wp:meta_value><![CDATA[2025-06-23 09:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_event_end_date</wp:meta_key><wp:meta_value><![CDATA[2025-06-24 18:00:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_location</wp:meta_key><wp:meta_value><![CDATA[Design Center, New York, NY]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_max_attendees</wp:meta_key><wp:meta_value><![CDATA[250]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_organizer</wp:meta_key><wp:meta_value><![CDATA[UX Alliance]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_website</wp:meta_key><wp:meta_value><![CDATA[https://uxconf.example.com]]></wp:meta_value></wp:postmeta>
+	</item>
+
+	<item>
+		<title>Open Source Security Workshop</title>
+		<link>http://localhost/events/oss-security-workshop</link>
+		<pubDate>Wed, 16 Jul 2025 08:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<content:encoded><![CDATA[<p>Practical workshop on identifying and fixing vulnerabilities in open source software. Topics include dependency audits, SAST tools, and secure coding patterns.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Practical security workshop on OSS vulnerability management.]]></excerpt:encoded>
+		<wp:post_date>2025-01-01 00:00:00</wp:post_date>
+		<wp:post_date_gmt>2025-01-01 00:00:00</wp:post_date_gmt>
+		<wp:post_modified>2025-01-01 00:00:00</wp:post_modified>
+		<wp:post_modified_gmt>2025-01-01 00:00:00</wp:post_modified_gmt>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>event</wp:post_type>
+		<wp:post_name>oss-security-workshop</wp:post_name>
+		<category domain="event_type" nicename="workshop"><![CDATA[Workshop]]></category>
+		<wp:postmeta><wp:meta_key>_wem_event_date</wp:meta_key><wp:meta_value><![CDATA[2025-07-16 09:30:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_event_end_date</wp:meta_key><wp:meta_value><![CDATA[2025-07-16 16:30:00]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_location</wp:meta_key><wp:meta_value><![CDATA[Tech Institute, 500 Innovation Blvd, Seattle, WA]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_max_attendees</wp:meta_key><wp:meta_value><![CDATA[40]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key>_wem_organizer</wp:meta_key><wp:meta_value><![CDATA[SecureCode Collective]]></wp:meta_value></wp:postmeta>
+	</item>
+
+</channel>
+</rss>

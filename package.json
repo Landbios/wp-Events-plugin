@@ -1,0 +1,31 @@
+{
+  "name": "wem-event-manager",
+  "version": "1.0.0",
+  "description": "WP Event Manager WordPress plugin",
+  "author": "Landbios",
+  "license": "GPL-2.0+",
+  "homepage": "https://github.com/Landbios/wp-Events-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Landbios/wp-Events-plugin.git"
+  },
+  "scripts": {
+    "build": "grunt",
+    "watch": "grunt watch",
+    "lint:js": "grunt jshint",
+    "pot": "grunt makepot"
+  },
+  "devDependencies": {
+    "grunt": "^1.6.1",
+    "grunt-cli": "^1.4.3",
+    "grunt-contrib-clean": "^2.0.1",
+    "grunt-contrib-concat": "^2.1.0",
+    "grunt-contrib-cssmin": "^5.0.0",
+    "grunt-contrib-jshint": "^3.2.0",
+    "grunt-contrib-uglify": "^5.2.2",
+    "grunt-contrib-watch": "^1.1.0",
+    "grunt-wp-i18n": "^1.0.3",
+    "grunt-wp-readme-to-markdown": "^2.1.0",
+    "matchdep": "^2.0.0"
+  }
+}

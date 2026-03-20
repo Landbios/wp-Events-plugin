@@ -1,0 +1,339 @@
+# Copyright (C) 2025 Landbios
+# This file is distributed under the same license as the WP Event Manager plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Event Manager 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Landbios/wp-Events-plugin/issues\n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: WP-CLI 2.8\n"
+"X-Domain: wem-event-manager\n"
+
+#. Plugin Name of the plugin
+msgid "WP Event Manager"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://github.com/Landbios/wp-Events-plugin"
+msgstr ""
+
+#. Description of the plugin
+msgid "A full-featured event management plugin with CPT, RSVP, notifications, REST API, and more."
+msgstr ""
+
+#. Author of the plugin
+msgid "Landbios"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Events"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Event"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Add New"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Add New Event"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Edit Event"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "New Event"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "View Event"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Search Events"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "No events found."
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "No events found in Trash."
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "All Events"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Event Types"
+msgstr ""
+
+#: includes/class-wem-post-types.php
+msgid "Event Type"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Event Details"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Start Date & Time"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "End Date & Time"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Location / Venue"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "e.g. Convention Center, 123 Main St"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Max Attendees"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Set to 0 for unlimited."
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Organizer"
+msgstr ""
+
+#: includes/class-wem-meta-boxes.php
+msgid "Event Website"
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Sending…"
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Your RSVP was confirmed! Check your inbox."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Sorry, this event is at full capacity."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Security check failed."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Please fill in all required fields."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "You must accept the terms to RSVP."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Event not found."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "This email is already registered for this event."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "This event is at full capacity."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Could not save your RSVP. Please try again."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Your RSVP was confirmed! Check your inbox for a confirmation."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Invalid or expired unsubscribe link."
+msgstr ""
+
+#: includes/class-wem-rsvp.php
+msgid "Unsubscribe token not found."
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "New Event Published: %s"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Event Updated: %s"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "RSVP Confirmed: %s"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Hi %s,"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Hi there,"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "An event you are attending has been updated."
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Date:"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Location:"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "View Event"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Unsubscribe from event updates"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Your RSVP has been confirmed for the following event:"
+msgstr ""
+
+#: includes/class-wem-notifications.php
+msgid "Unsubscribe from event emails"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Starts"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Ends"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Location"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Attending"
+msgstr ""
+
+#: templates/single-event.php
+msgid "%1$d / %2$d spots"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Event Type"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Reserve Your Spot"
+msgstr ""
+
+#: templates/single-event.php
+msgid "This event is at full capacity. No more RSVPs are being accepted."
+msgstr ""
+
+#: templates/single-event.php
+msgid "%d spot(s) remaining"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Your Name"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Full name"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Email Address"
+msgstr ""
+
+#: templates/single-event.php
+msgid "Keep me in the loop — notify me about updates to this event."
+msgstr ""
+
+#: templates/single-event.php
+msgid "I have read and accept the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Terms &amp; Conditions</a>."
+msgstr ""
+
+#: templates/single-event.php
+msgid "Confirm RSVP"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "Event Type"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "All Types"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "From"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "To"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "Search"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "Keyword…"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "Filter"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "%1$d / %2$d attending"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "%d attending"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "View Event"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "&laquo; Previous"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "Next &raquo;"
+msgstr ""
+
+#: templates/archive-event.php
+msgid "No events found matching your criteria."
+msgstr ""
+
+#: includes/class-wem-shortcodes.php
+msgid "No events found."
+msgstr ""

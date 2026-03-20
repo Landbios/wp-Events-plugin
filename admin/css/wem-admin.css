@@ -1,0 +1,44 @@
+/* WP Event Manager — Admin Styles */
+
+.wem-meta-box {
+	padding: 4px 0;
+}
+
+.wem-meta-row {
+	display: flex;
+	gap: 20px;
+	margin-bottom: 16px;
+}
+
+.wem-meta-col {
+	flex: 1;
+}
+
+.wem-meta-col label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.wem-meta-col input.widefat {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.wem-meta-col .description {
+	color: #666;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.wem-meta-col .required {
+	color: #d63638;
+}
+
+/* Responsive meta box */
+@media screen and (max-width: 782px) {
+	.wem-meta-row {
+		flex-direction: column;
+		gap: 0;
+	}
+}
