@@ -18,6 +18,8 @@ class WEM_Admin {
 			return;
 		}
 
+		wp_enqueue_media();
+
 		wp_enqueue_style(
 			'wem-admin-css',
 			WEM_PLUGIN_URL . 'admin/css/wem-admin.css',

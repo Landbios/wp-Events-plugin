@@ -122,11 +122,17 @@ $archive_url    = get_post_type_archive_link( 'event' );
 							<a href="<?php the_permalink(); ?>" class="wem-btn-outline"><?php _e( 'Buy Tickets', WEM_TEXT_DOMAIN ); ?></a>
 							<div class="wem-card-h-attendees">
 								<div class="wem-avatars">
-									<div class="wem-avatar-sm"></div>
-									<div class="wem-avatar-sm"></div>
-									<div class="wem-avatar-sm"></div>
+									<?php 
+									$logo_id = get_post_meta( $event_id, '_wem_organizer_logo', true );
+									if ( $logo_id ) : ?>
+										<div class="wem-avatar-sm" style="overflow:hidden; background:transparent;">
+											<?php echo wp_get_attachment_image( $logo_id, array( 32, 32 ), false, array( 'style' => 'width:100%; height:100%; object-fit:cover;' ) ); ?>
+										</div>
+									<?php else : ?>
+										<div class="wem-avatar-sm"></div>
+									<?php endif; ?>
 								</div>
-								<span class="wem-speakers-label">+ Speakers</span>
+								<span class="wem-speakers-label"><?php echo $organizer ? esc_html( $organizer ) : __( 'Organizer', WEM_TEXT_DOMAIN ); ?></span>
 							</div>
 						</div>
 					</article>

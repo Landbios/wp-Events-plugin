@@ -71,9 +71,23 @@ class WEM_Meta_Boxes {
 			</p>
 
 			<p>
-				<label for="wem_organizer" style="display:block; font-weight:bold; margin-bottom:5px;"><?php esc_html_e( 'Organizer', WEM_TEXT_DOMAIN ); ?></label>
-				<input type="text" id="wem_organizer" name="wem_organizer"
-					value="<?php echo esc_attr( $organizer ); ?>" style="width:100%;" />
+				<label style="display:block; font-weight:700; margin-bottom:5px;"><?php _e( 'Organizer Logo', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="hidden" name="wem_organizer_logo" id="wem_organizer_logo" value="<?php echo esc_attr( get_post_meta( $post->ID, '_wem_organizer_logo', true ) ); ?>">
+				<div id="wem-logo-preview" style="margin-bottom:10px;">
+					<?php
+					$logo_id = get_post_meta( $post->ID, '_wem_organizer_logo', true );
+					if ( $logo_id ) {
+						echo wp_get_attachment_image( $logo_id, 'thumbnail', false, array( 'style' => 'max-width:100px; height:auto; border-radius:8px; border:1px solid #ddd;' ) );
+					}
+					?>
+				</div>
+				<button type="button" class="button wem-upload-logo"><?php _e( 'Select Logo', WEM_TEXT_DOMAIN ); ?></button>
+				<button type="button" class="button wem-remove-logo" style="<?php echo ! $logo_id ? 'display:none;' : ''; ?>"><?php _e( 'Remove', WEM_TEXT_DOMAIN ); ?></button>
+			</p>
+
+			<p>
+				<label style="display:block; font-weight:700; margin-bottom:5px;"><?php _e( 'Organizer Name', WEM_TEXT_DOMAIN ); ?></label>
+				<input type="text" name="wem_organizer" value="<?php echo esc_attr( get_post_meta( $post->ID, '_wem_organizer', true ) ); ?>" class="widefat">
 			</p>
 
 			<p>
@@ -127,7 +141,11 @@ class WEM_Meta_Boxes {
 		}
 
 		if ( isset( $_POST['wem_organizer'] ) ) {
-			update_post_meta( $post_id, '_wem_organizer', sanitize_text_field( wp_unslash( $_POST['wem_organizer'] ) ) );
+			update_post_meta( $post_id, '_wem_organizer', sanitize_text_field( $_POST['wem_organizer'] ) );
+		}
+
+		if ( isset( $_POST['wem_organizer_logo'] ) ) {
+			update_post_meta( $post_id, '_wem_organizer_logo', sanitize_text_field( $_POST['wem_organizer_logo'] ) );
 		}
 
 		if ( isset( $_POST['wem_website'] ) ) {

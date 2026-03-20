@@ -112,10 +112,19 @@ while ( have_posts() ) :
 
 						<?php if ( $organizer ) : ?>
 							<div style="margin-top:30px; padding-top:20px; border-top:1px solid var(--wem-border);">
-								<div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--wem-muted); margin-bottom:10px;"><?php _e( 'Organized by', WEM_TEXT_DOMAIN ); ?></div>
-								<div style="font-size:16px; font-weight:700; color:var(--wem-dark);"><?php echo esc_html( $organizer ); ?></div>
+								<div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--wem-muted); margin-bottom:15px;"><?php _e( 'Organized by', WEM_TEXT_DOMAIN ); ?></div>
+								<div style="display:flex; align-items:center; gap:12px;">
+									<?php 
+									$logo_id = get_post_meta( $event_id, '_wem_organizer_logo', true );
+									if ( $logo_id ) : ?>
+										<div style="width:40px; height:40px; border-radius:8px; overflow:hidden; border:1px solid #f1f5f9;">
+											<?php echo wp_get_attachment_image( $logo_id, array( 40, 40 ), false, array( 'style' => 'width:100%; height:100%; object-fit:cover;' ) ); ?>
+										</div>
+									<?php endif; ?>
+									<div style="font-size:16px; font-weight:700; color:var(--wem-dark);"><?php echo esc_html( $organizer ); ?></div>
+								</div>
 								<?php if ( $website ) : ?>
-									<a href="<?php echo esc_url( $website ); ?>" target="_blank" style="font-size:13px; color:var(--wem-primary); text-decoration:none;"><?php _e( 'Visit Website', WEM_TEXT_DOMAIN ); ?></a>
+									<a href="<?php echo esc_url( $website ); ?>" target="_blank" style="display:inline-block; margin-top:10px; font-size:13px; color:var(--wem-primary); text-decoration:none;"><?php _e( 'Visit Website', WEM_TEXT_DOMAIN ); ?></a>
 								<?php endif; ?>
 							</div>
 						<?php endif; ?>
